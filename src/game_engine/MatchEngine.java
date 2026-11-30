@@ -19,7 +19,6 @@ import user_interface.BattleGraphics;
 import user_interface.BattleInterface;
 
 import javax.swing.*;
-import java.io.IOException;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
