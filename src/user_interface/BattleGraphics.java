@@ -99,6 +99,12 @@ public class BattleGraphics {
         System.out.println("\n".repeat(80));
     }
 
+    public void update(byte rounds, GameClass player, GameClass opponent, String message1, String message2) {
+        clearTerminal();
+        showRound(rounds);
+        showStatus(player, opponent, message1, message2);
+    }
+
     /*
     Methods:
         showCurrentBattle()

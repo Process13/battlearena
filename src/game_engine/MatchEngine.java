@@ -18,18 +18,12 @@ import game_engine.actions.PlayerAction;
 import user_interface.BattleGraphics;
 import user_interface.BattleInterface;
 
-import javax.swing.*;
-import java.io.IOException;
-import java.util.NoSuchElementException;
-import java.util.Scanner;
-
 
 public class MatchEngine {
     private final GameClass player;
     private final GameClass opponent;
     private final BattleGraphics graphics = new BattleGraphics();
-    private final Scanner scanner = new Scanner(System.in);
-    private final BattleInterface input = new BattleInterface(scanner);
+    private final BattleInterface input;
     private final GameActions playerActions;
     private final GameActions opponentActions;
 
@@ -40,9 +34,10 @@ public class MatchEngine {
     private String message1 = "", message2 = "";
 
 
-    public MatchEngine(GameClass player, GameClass opponent) {
+    public MatchEngine(GameClass player, GameClass opponent, BattleInterface input) {
         this.player = player;
         this.opponent = opponent;
+        this.input = input;
 
         if (player.isComputer()) {
             this.playerActions = new ComputerAction();
@@ -57,12 +52,12 @@ public class MatchEngine {
 
     }
 
-    public Winner playMatch(Boolean debug) {
+    public Winner match(Boolean debug) {
         if (!debug) {
-            waitForEnterKey();
+            input.waitForEnterKey();
             graphics.clearTerminal();
         }
-        while (!matchOver()) {
+        while (true) {
             rounds++;
             playerRoundsSinceSpecial = prepareRound(player, playerRoundsSinceSpecial);
             opponentRoundsSinceSpecial = prepareRound(opponent, opponentRoundsSinceSpecial);
@@ -73,21 +68,23 @@ public class MatchEngine {
             }
             if (!matchOver()) {
                 if (!debug){
-                    graphics.clearTerminal();
-                    graphics.showRound(rounds);
-                    graphics.showStatus(player, opponent, message1, message2);
-                    waitForEnterKey();
+                    graphics.update(rounds, player, opponent, message1, message2);
+                    input.waitForEnterKey();
                 }
                 message2 = takeTurn(opponent, player, opponentActions, debug);
                 if (opponent.isSpecialUsed()) {
                     opponentRoundsSinceSpecial++;
                 }
                 if (!debug){
-                    graphics.clearTerminal();
-                    graphics.showRound(rounds);
-                    graphics.showStatus(player, opponent, message1, message2);
-                    waitForEnterKey();
+                    graphics.update(rounds, player, opponent, message1, message2);
+                    input.waitForEnterKey();
                 }
+            }
+            if (matchOver()){
+                if (!debug){
+                    graphics.update(rounds, player, opponent, message1, message2);
+                }
+                break;
             }
             message1 = "";
             message2 = "";
@@ -151,22 +148,4 @@ public class MatchEngine {
         }
         return player.getAlive() ? Winner.PLAYER1 : Winner.PLAYER2;
     }
-    public void sleep() {
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Match has been interrupted!");
-        }
-    }
-    public void waitForEnterKey() throws NoSuchElementException {
-        try {
-            System.out.println("Press Enter key to continue...");
-            scanner.nextLine();
-        } catch (IllegalStateException e){
-            System.out.println("Error: " + e);
-        }
-    }
-
-
 }
