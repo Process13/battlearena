@@ -148,15 +148,4 @@ public class MatchEngine {
         }
         return player.getAlive() ? Winner.PLAYER1 : Winner.PLAYER2;
     }
-    public void sleep() {
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Match has been interrupted!");
-        }
-    }
-
-
-
 }
