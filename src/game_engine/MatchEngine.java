@@ -61,7 +61,7 @@ public class MatchEngine {
             waitForEnterKey();
             graphics.clearTerminal();
         }
-        while (!matchOver()) {
+        while (true) {
             rounds++;
             playerRoundsSinceSpecial = prepareRound(player, playerRoundsSinceSpecial);
             opponentRoundsSinceSpecial = prepareRound(opponent, opponentRoundsSinceSpecial);
@@ -72,9 +72,7 @@ public class MatchEngine {
             }
             if (!matchOver()) {
                 if (!debug){
-                    graphics.clearTerminal();
-                    graphics.showRound(rounds);
-                    graphics.showStatus(player, opponent, message1, message2);
+                    graphics.update(rounds, player, opponent, message1, message2);
                     waitForEnterKey();
                 }
                 message2 = takeTurn(opponent, player, opponentActions, debug);
@@ -82,11 +80,15 @@ public class MatchEngine {
                     opponentRoundsSinceSpecial++;
                 }
                 if (!debug){
-                    graphics.clearTerminal();
-                    graphics.showRound(rounds);
-                    graphics.showStatus(player, opponent, message1, message2);
+                    graphics.update(rounds, player, opponent, message1, message2);
                     waitForEnterKey();
                 }
+            }
+            if (matchOver()){
+                if (!debug){
+                    graphics.update(rounds, player, opponent, message1, message2);
+                }
+                break;
             }
             message1 = "";
             message2 = "";
