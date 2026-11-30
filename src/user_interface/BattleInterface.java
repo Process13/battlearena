@@ -9,6 +9,7 @@ package user_interface;
 import game_classes.GameClass;
 import game_classes.GameClassType;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class BattleInterface {
@@ -59,6 +60,13 @@ public class BattleInterface {
             }
         }
     }
-
+    public void waitForEnterKey() throws NoSuchElementException {
+        try {
+            System.out.println("Press Enter key to continue...");
+            scanner.nextLine();
+        } catch (IllegalStateException e){
+            System.out.println("Error: " + e);
+        }
+    }
 
 }

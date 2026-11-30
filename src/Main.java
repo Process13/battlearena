@@ -35,15 +35,28 @@ public class Main {
                 startMenu.showMainMenu();
                 int choice = input.readInt(1, 5);
                 switch (choice) {
-                    case 1 -> playMatch(input, graphics, factory, client);
+                    case 1 -> {
+                        try {
+                            playMatch(input, graphics, factory, client);
+                        }catch (IOException e){
+                            System.out.println("Could not send match-results, check server-connection");
+                        }
+                    }
                     case 2 -> startMenu.showClasses();
-                    case 3 -> graphics.showHistory(client);
+                    case 3 -> {
+                        try {
+                            graphics.showHistory(client);
+                        }catch (IOException e){
+                            System.out.println("Could not connect to server");
+                        }
+                    }
                     case 4 -> running = false;
                     case 5 -> debug.runDebug(6000);
                 }
             }
-        } catch (NoSuchElementException | IOException e) {
-            System.out.println("EOF-Command pressed");
+        } catch (NoSuchElementException e) {
+            System.out.println("Shutting down");
+
         }
         startMenu.showGoodbyeMessage();
     }
@@ -62,8 +75,8 @@ public class Main {
 
         graphics.showMatchStart(player, opponent);
 
-        MatchEngine match = new MatchEngine(player, opponent);
-        Winner winner = match.playMatch(false);
+        MatchEngine match = new MatchEngine(player, opponent, input);
+        Winner winner = match.match(false);
         String result = graphics.formatWinner(winner,player.getCharacterName(), player.getType().getClassName(), opponent.getType().getClassName());
         client.sendResult(result);
 

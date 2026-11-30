@@ -1,7 +1,6 @@
 package user_interface;
 
 import game_classes.GameClass;
-import game_classes.GameClassType;
 import game_classes.Winner;
 import game_engine.GameClassFactory;
 import game_engine.MatchEngine;
@@ -32,8 +31,8 @@ public class DebugMode {
             computer1 = factory.getPlayer(1);
             computer2 = factory.getPlayer(2);
             if (computer1.getType() != computer2.getType()) {
-                match = new MatchEngine(computer1, computer2);
-                winner = match.playMatch(true);
+                match = new MatchEngine(computer1, computer2, null);
+                winner = match.match(true);
                 GameClass won = null, lost = null;
                 switch (winner) {
                     case PLAYER1 -> {
