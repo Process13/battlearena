@@ -9,6 +9,7 @@ import game_engine.actions.PlayerAction;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import user_interface.BattleInterface;
 
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,6 +22,7 @@ public class TestMatchEngine {
     private GameClassFactory factory;
     private PlayerAction playerAction;
     private ActionResult result;
+    private BattleInterface input;
 
     //plocka in player and oponent
     //checka getalive
@@ -37,7 +39,7 @@ public class TestMatchEngine {
         factory.createRandomGameClass("Player2");
         player = factory.getPlayer(1);
         opponent = factory.getPlayer(2);
-        matchEngine = new MatchEngine(player, opponent);
+        matchEngine = new MatchEngine(player, opponent,input);
         playerAction = new PlayerAction(null, null);
     }
     @AfterEach
