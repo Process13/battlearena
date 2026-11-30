@@ -63,7 +63,11 @@ public abstract class GameClass implements GameClassAttributes {
     }
 
     public void setHealth(int health) {
+        if (health < 0 || health > getMaxHealthPoints()) {
+            throw new IllegalArgumentException("Health out of range");
+        }
         this.health = health;
+        this.alive = health > 0;
     }
 
     public boolean getDefending() {
