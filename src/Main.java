@@ -25,10 +25,8 @@ public class Main {
         StartMenu startMenu = new StartMenu();
         BattleInterface input = new BattleInterface(scanner);
         GameClassFactory factory = new GameClassFactory();
-        Server server = new Server();
         Client client = new Client();
 
-        server.start();
         startMenu.showWelcomeMessage();
         try {
 
