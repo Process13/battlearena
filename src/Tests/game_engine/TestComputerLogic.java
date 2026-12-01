@@ -13,10 +13,10 @@ public class TestComputerLogic {
     GameClass computerWarrior;
     GameClass computerMage;
     GameClass computerRogue;
-    GameClass opponentW , opponentM, opponentR;
+    GameClass opponentW, opponentM, opponentR;
 
     @BeforeEach
-    void setup(){
+    void setup() {
         computerLogic = new ComputerLogic();
         computerWarrior = new Warrior("ComputerW");
         computerMage = new Mage("ComputerM");
@@ -26,59 +26,64 @@ public class TestComputerLogic {
         opponentR = new Rogue("OpponentR");
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Computer Warrior Logic
+    // //////////////////////////////////////////////////////////
+    // Computer Warrior Logic
 
     @Test
-    void computerWarriorShouldUseSpecialActionIfAvailable(){
-       assertEquals(ActionType.SPECIAL, computerLogic.computerWarriorLogic(computerWarrior, opponentW));
+    void computerWarriorShouldUseSpecialActionIfAvailable() {
+        assertEquals(ActionType.SPECIAL, computerLogic.computerWarriorLogic(computerWarrior, opponentW));
     }
+
     @Test
-    void computerWarriorShouldUseAttackActionIfSpecialActionIsUnavailable(){
+    void computerWarriorShouldUseAttackActionIfSpecialActionIsUnavailable() {
         computerWarrior.setSpecialUsed(true);
         assertEquals(ActionType.ATTACK, computerLogic.computerWarriorLogic(computerWarrior, opponentW));
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Computer Mage Logic
+    // //////////////////////////////////////////////////////////
+    // Computer Mage Logic
 
     @Test
-    void computerMageShouldNotUseSpecialActionIfHealthIsFull(){
+    void computerMageShouldNotUseSpecialActionIfHealthIsFull() {
         computerMage.setHealth(computerMage.getMaxHealthPoints());
         assertFalse(computerMage.isSpecialUsed());
         computerLogic.computerMageLogic(computerMage, opponentW);
         assertFalse(computerMage.isSpecialUsed());
     }
+
     @Test
     void computerMageShouldNotUseSpecialActionIfHealingWouldPutHpAboveMaxHealth() {
-        computerMage.setHealth(computerMage.getMaxHealthPoints()-Config.HEAL_AMOUNT.getNumber()+1);
+        computerMage.setHealth(computerMage.getMaxHealthPoints() - Config.HEAL_AMOUNT.getNumber() + 1);
         assertFalse(computerMage.isSpecialUsed());
         computerLogic.computerMageLogic(computerMage, opponentW);
         assertFalse(computerMage.isSpecialUsed());
     }
+
     @Test
     void computerMageShouldUseSpecialActionIfHealingWouldNotPutItAboveMaxHealth() {
-        computerMage.setHealth(computerMage.getMaxHealthPoints()-Config.HEAL_AMOUNT.getNumber());
+        computerMage.setHealth(computerMage.getMaxHealthPoints() - Config.HEAL_AMOUNT.getNumber());
         assertFalse(computerMage.isSpecialUsed());
         assertEquals(ActionType.SPECIAL, computerLogic.computerMageLogic(computerMage, opponentW));
     }
+
     @Test
-    void computerMageShouldUseAttackActionIfSpecialActionIsUnavailable(){
+    void computerMageShouldUseAttackActionIfSpecialActionIsUnavailable() {
         computerMage.setSpecialUsed(true);
         assertEquals(ActionType.ATTACK, computerLogic.computerMageLogic(computerMage, opponentW));
     }
+
     @Test
     void computerMageShouldUseAttackActionIfHealingWouldPutHpAboveMaxHealth() {
         computerMage.setSpecialUsed(false);
-        computerMage.setHealth(computerMage.getMaxHealthPoints()-Config.HEAL_AMOUNT.getNumber()+5);
+        computerMage.setHealth(computerMage.getMaxHealthPoints() - Config.HEAL_AMOUNT.getNumber() + 5);
         opponentW.setHealth(100);
         computerLogic.computerMageLogic(computerMage, opponentW);
         assertFalse(computerMage.isSpecialUsed());
         assertEquals(ActionType.ATTACK, computerLogic.computerMageLogic(computerMage, opponentW));
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Computer Rouge Logic
+    // //////////////////////////////////////////////////////////
+    // Computer Rouge Logic
 
     @Test
     void computerRogueShouldUseSpecialIfAvailableAndEnemyIsMageOrRouge() {
@@ -87,16 +92,17 @@ public class TestComputerLogic {
         computerRogue.setSpecialUsed(false);
         assertEquals(ActionType.SPECIAL, computerLogic.computerRogueLogic(computerRogue, opponentR));
     }
+
     @Test
     void computerRougeShouldSaveSpecialAbilityForWhenWarriorDefends() {
         computerRogue.setSpecialUsed(false);
-        assertNotEquals(opponentW.getMaxHealthPoints()-20, opponentW.getHealth());
-        assertEquals(ActionType.ATTACK,  computerLogic.computerRogueLogic(computerRogue, opponentW));
+        assertNotEquals(opponentW.getMaxHealthPoints() - 20, opponentW.getHealth());
+        assertEquals(ActionType.ATTACK, computerLogic.computerRogueLogic(computerRogue, opponentW));
         assertFalse(computerRogue.isSpecialUsed());
         opponentW.setHealth(opponentW.getMaxHealthPoints());
         opponentW.specialAbility(computerRogue);
         assertTrue(opponentW.getDefending());
         computerRogue.setSpecialUsed(false);
-        assertEquals(ActionType.SPECIAL,computerLogic.computerRogueLogic(computerRogue, opponentW));
+        assertEquals(ActionType.SPECIAL, computerLogic.computerRogueLogic(computerRogue, opponentW));
     }
 }

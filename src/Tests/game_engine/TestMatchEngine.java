@@ -1,7 +1,6 @@
 package Tests.game_engine;
 
 import game_classes.*;
-
 import game_engine.GameClassFactory;
 import game_engine.MatchEngine;
 import game_engine.actions.ActionResult;
@@ -10,7 +9,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import user_interface.BattleInterface;
-
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -24,13 +22,6 @@ public class TestMatchEngine {
     private ActionResult result;
     private BattleInterface input;
 
-    //plocka in player and oponent
-    //checka getalive
-    //om false, vinner motståndaren och matchen avslutas
-    //annars startar runda
-    //om användare = låta göra val av action
-    //om dator = random action
-    //skriv ut action
     @BeforeEach
     public void setup() {
         factory = new GameClassFactory();
@@ -39,11 +30,12 @@ public class TestMatchEngine {
         factory.createRandomGameClass("Player2");
         player = factory.getPlayer(1);
         opponent = factory.getPlayer(2);
-        matchEngine = new MatchEngine(player, opponent,input);
-        playerAction = new PlayerAction(null, null);
+        matchEngine = new MatchEngine(player, opponent, input);
+        playerAction = new PlayerAction(null);
     }
+
     @AfterEach
-    void shutdown(){
+    void shutdown() {
         factory.resetGameClasses();
     }
 
@@ -107,8 +99,9 @@ public class TestMatchEngine {
         var target = factory.getPlayer(2);
         result = matchEngine.performAction(rogue, target, ActionType.SPECIAL, playerAction);
         assertEquals(ActionType.SPECIAL, result.getActionType());
-        assertEquals(target.getMaxHealthPoints()-20, target.getHealth());
+        assertEquals(target.getMaxHealthPoints() - 20, target.getHealth());
     }
+
     @Test
     public void performSpecialShouldActivateDefendForWarrior() {
         factory.resetGameClasses();
@@ -121,5 +114,4 @@ public class TestMatchEngine {
         assertEquals(ActionType.SPECIAL, result.getActionType());
         assertTrue(warrior.getDefending());
     }
-
 }

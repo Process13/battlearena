@@ -1,15 +1,12 @@
 package game_engine;
 
 import game_classes.*;
-
 import java.util.*;
 
-// Class for generating a character for the player and make a random character for the computer
 public class GameClassFactory {
     private final List<GameClass> createClass = new ArrayList<>(Arrays.asList(null,null));
     private int player = 0;
 
-    //Creates a character
     public void createGameClass(GameClassType type, String name) {
         if (player == 2) {
             return;
@@ -22,7 +19,6 @@ public class GameClassFactory {
         player++;
     }
 
-    //Selects character type for the computer
     public void createRandomGameClass(String name) {
         GameClassType[] types = GameClassType.values();
         GameClassType type = types[new Random().nextInt(types.length)];

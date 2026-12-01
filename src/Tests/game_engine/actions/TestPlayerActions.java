@@ -18,15 +18,15 @@ public class TestPlayerActions {
 
     @BeforeEach
     void setup() {
-        playerAction = new PlayerAction(null, null);
+        playerAction = new PlayerAction(null);
         warrior = new Warrior(GameClassType.WARRIOR.getClassName());
         mage = new Mage(GameClassType.MAGE.getClassName());
         rogue = new Rogue(GameClassType.ROGUE.getClassName());
         opponent = new Warrior("Opponent");
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Player Warrior Attack Action
+    // //////////////////////////////////////////////////////////
+    // Player Warrior Attack Action
 
     @Test
     void playerWarriorShouldBeAbleToAttack() {
@@ -34,12 +34,7 @@ public class TestPlayerActions {
         playerAction.useAttack(warrior, opponent);
         assertTrue(opponent.getHealth() < 60);
     }
-//    @Test
-//    void playerWarriorShouldReceiveCorrectDamageRangeValues() {
-//        int[] damageRange = warrior.getDamageRange();
-//        assertEquals(9, damageRange[0]);
-//        assertEquals(14, damageRange[1]);
-//    }
+
     @Test
     void playerWarriorDealtDamageWithinTheCorrectRange() {
         int lowestDamage = opponent.getMaxHealthPoints(), highestDamage = 0;
@@ -59,8 +54,8 @@ public class TestPlayerActions {
                 "\nLeast damage taken from warrior: " + (opponent.getMaxHealthPoints() - highestDamage) + '\n');
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Player Mage Attack Action
+    // //////////////////////////////////////////////////////////
+    // Player Mage Attack Action
 
     @Test
     void playerMageShouldBeAbleToAttack() {
@@ -68,12 +63,7 @@ public class TestPlayerActions {
         playerAction.useAttack(mage, opponent);
         assertTrue(opponent.getHealth() < 60);
     }
-//    @Test
-//    void playerMageShouldReceiveCorrectDamageRangeValues() {
-//        int[] damageRange = mage.getDamageRange();
-//        assertEquals(16, damageRange[0]);
-//        assertEquals(18, damageRange[1]);
-//    }
+
     @Test
     void playerMageDealtDamageWithinTheCorrectRange() {
         int lowestDamage = opponent.getMaxHealthPoints(), highestDamage = 0;
@@ -93,8 +83,8 @@ public class TestPlayerActions {
                 "\nLeast damage taken from mage: " + (opponent.getMaxHealthPoints() - highestDamage) + '\n');
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Player Rogue Attack Action
+    // //////////////////////////////////////////////////////////
+    // Player Rogue Attack Action
 
     @Test
     void playerRogueShouldBeAbleToAttack() {
@@ -102,12 +92,7 @@ public class TestPlayerActions {
         playerAction.useAttack(rogue, opponent);
         assertTrue(opponent.getHealth() < 60);
     }
-//    @Test
-//    void playerRogueShouldReceiveCorrectDamageRangeValues() {
-//        int[] damageRange = rogue.getDamageRange();
-//        assertEquals(6, damageRange[0]);
-//        assertEquals(18, damageRange[1]);
-//    }
+
     @Test
     void playerRogueDealtDamageWithinTheCorrectRange() {
         int lowestDamage = opponent.getMaxHealthPoints(), highestDamage = 0;
@@ -127,49 +112,52 @@ public class TestPlayerActions {
                 "\nLeast damage taken from rouge: " + (opponent.getMaxHealthPoints() - highestDamage) + '\n');
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Player Warrior Special Action
+    // //////////////////////////////////////////////////////////
+    // Player Warrior Special Action
 
     @Test
     void playerWarriorShouldBeAbleToReduceDamageFromNextIncomingAttack() {
         playerAction.useSpecial(warrior, opponent);
         warrior.takeDamage(30, false);
-        assertEquals(warrior.getMaxHealthPoints()-(30/Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - (30 / Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
     }
+
     @Test
     void playerWarriorShouldNotBeAbleToBlockPiercingAttacks() {
         playerAction.useSpecial(warrior, opponent);
         warrior.takeDamage(30, true);
-        assertEquals(warrior.getMaxHealthPoints()-30, warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - 30, warrior.getHealth());
     }
+
     @Test
     void playerWarriorShouldRetainBlockAfterAPiercingAttack() {
         playerAction.useSpecial(warrior, opponent);
         warrior.takeDamage(40, true);
-        assertEquals(warrior.getMaxHealthPoints()-40, warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - 40, warrior.getHealth());
         warrior.setHealth(warrior.getMaxHealthPoints());
         warrior.takeDamage(40, false);
-        assertEquals(warrior.getMaxHealthPoints()-(40/Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - (40 / Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Player Mage Special Action
+    // //////////////////////////////////////////////////////////
+    // Player Mage Special Action
 
     @Test
-    void playerMageShouldBeAbleToHeal(){
+    void playerMageShouldBeAbleToHeal() {
         mage.setHealth(20);
         playerAction.useSpecial(mage, opponent);
         assertEquals(20 + Config.HEAL_AMOUNT.getNumber(), mage.getHealth());
     }
+
     @Test
-    void playerMageHealShouldNotExceedMaxHitPoints(){
-        mage.setHealth(mage.getMaxHealthPoints()-5);
+    void playerMageHealShouldNotExceedMaxHitPoints() {
+        mage.setHealth(mage.getMaxHealthPoints() - 5);
         playerAction.useSpecial(mage, opponent);
         assertEquals(mage.getMaxHealthPoints(), mage.getHealth());
     }
 
-    /////////////////////////////////////////////////////////////
-    /// Player Rogue Special Action
+    // //////////////////////////////////////////////////////////
+    // Player Rogue Special Action
 
     @Test
     void playerRogueSpecialActionShouldDeal20Damage() {
@@ -177,6 +165,7 @@ public class TestPlayerActions {
         playerAction.useSpecial(rogue, opponent);
         assertEquals(60, opponent.getHealth());
     }
+
     @Test
     void playerRogueSpecialActionShouldDealDamageThroughDefending() {
         opponent.setHealth(80);

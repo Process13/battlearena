@@ -10,12 +10,6 @@ import java.io.IOException;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-
-//System.out.flush();
-//Testruns(1000) -> 1000x dator mot dator -> skriv i textfil sammanfattning
-//-> Warrior wins, Mage wins, Rogue wins, averages for different values.
-//NEW CLASS IN user_interface "DebugMode"
-
 public class Main {
 
     static void main(String[] args) {
@@ -38,7 +32,7 @@ public class Main {
                     case 1 -> {
                         try {
                             playMatch(input, graphics, factory, client);
-                        }catch (IOException e){
+                        } catch (IOException e) {
                             System.out.println("Could not send match-results, check server-connection");
                         }
                     }
@@ -46,7 +40,7 @@ public class Main {
                     case 3 -> {
                         try {
                             graphics.showHistory(client);
-                        }catch (IOException e){
+                        } catch (IOException e) {
                             System.out.println("Could not connect to server");
                         }
                     }
@@ -67,7 +61,7 @@ public class Main {
 
         factory.resetGameClasses();
         factory.createGameClass(type, name);
-        factory.createRandomGameClass("Computer");
+        factory.createRandomGameClass("Opponent");
 
         GameClass player = factory.getPlayer(1);
         player.setComputer(false);
@@ -77,8 +71,7 @@ public class Main {
 
         MatchEngine match = new MatchEngine(player, opponent, input);
         Winner winner = match.match(false);
-        String result = graphics.formatWinner(winner,player.getCharacterName(), player.getType().getClassName(), opponent.getType().getClassName());
+        String result = graphics.formatWinner(winner, player.getCharacterName(), player.getType().getClassName(), opponent.getType().getClassName());
         client.sendResult(result);
-
     }
 }

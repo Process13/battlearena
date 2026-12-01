@@ -14,11 +14,13 @@ public class Mage extends GameClass {
     public int[] getDamageRange() {
         return new int[]{MIN_DAMAGE, MAX_DAMAGE};
     }
+
     public int specialAbility(GameClass opponent) {
         int healthBefore = getHealth();
         this.heal(Config.HEAL_AMOUNT.getNumber());
         return getHealth() - healthBefore;
     }
+
     @Override
     public SpecialTypeName getSpecialType() {
         return SpecialTypeName.HEAL;

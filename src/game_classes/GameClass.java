@@ -15,38 +15,33 @@ public abstract class GameClass implements GameClassAttributes {
         this.CharacterName = CharacterName;
         this.type = type;
         this.setHealth(getMaxHealthPoints());
-
-    }
-    /*
-    public int attack(GameClass target){
-
     }
 
-     */
-    public int takeDamage(int amount, boolean piercing){
-        if (defending && !piercing){
-            amount = amount/Config.DEFENDING_DAMAGE_REDUCTION.getNumber();
+    public int takeDamage(int amount, boolean piercing) {
+        if (defending && !piercing) {
+            amount = amount / Config.DEFENDING_DAMAGE_REDUCTION.getNumber();
             defending = false;
         }
-        if (health <= amount){
+        if (health <= amount) {
             alive = false;
             health = 0;
             return amount - health;
-            //Character is defeated
         }
         health = health - amount;
-        return  amount;
+        return amount;
     }
-    public void heal(int amount){
+
+    public void heal(int amount) {
         if (health >= getMaxHealthPoints() - amount) {
             health = getMaxHealthPoints();
             return;
         }
         health = health + amount;
     }
+
     public abstract SpecialTypeName getSpecialType();
 
-    public boolean getAlive(){
+    public boolean getAlive() {
         return alive;
     }
 

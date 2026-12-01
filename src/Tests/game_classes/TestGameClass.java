@@ -20,23 +20,26 @@ public class TestGameClass {
     }
 
     @Test
-    void warriorShouldStartWithWarriorMaxHealth(){
+    void warriorShouldStartWithWarriorMaxHealth() {
         assertEquals(warrior.getMaxHealthPoints(), warrior.getHealth());
     }
+
     @Test
-    void mageShouldStartWithMageMaxHealth(){
+    void mageShouldStartWithMageMaxHealth() {
         assertEquals(mage.getMaxHealthPoints(), mage.getHealth());
     }
+
     @Test
-    void rogueShouldStartWithRogueMaxHealth(){
+    void rogueShouldStartWithRogueMaxHealth() {
         assertEquals(rogue.getMaxHealthPoints(), rogue.getHealth());
     }
+
     @Test
-    public void getAliveShouldReturnFalse(){
+    public void getAliveShouldReturnFalse() {
         assertTrue(warrior.getAlive());
         warrior.setHealth(5);
-        warrior.takeDamage(10,false);
-        assertEquals(0,warrior.getHealth());
+        warrior.takeDamage(10, false);
+        assertEquals(0, warrior.getHealth());
         assertFalse(warrior.getAlive());
     }
 }

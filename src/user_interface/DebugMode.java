@@ -7,11 +7,8 @@ import game_engine.MatchEngine;
 
 import java.util.logging.Logger;
 
-/// DebugMode is used to make a debug file with the following information.
+/// DebugMode is used to run a debug mode that collects and prints the following information.
 /// * Win and loss statistics for each character combination
-/// * Average rounds per game
-///
-///
 
 public class DebugMode {
     GameClassFactory factory;
@@ -73,6 +70,5 @@ public class DebugMode {
         LOGGER.fine("Tests complete. " + tests + " tests where run.");
         System.out.println("Tests complete. " + tests + " tests where run.");
         System.out.println(" wWinM:" + wWinM + " wWinR:" + wWinR + " mWinW:" + mWinW + " mWinR:" + mWinR + " rWinW:" + rWinW + " rWinM:" + rWinM);
-
     }
 }

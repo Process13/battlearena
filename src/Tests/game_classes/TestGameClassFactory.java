@@ -47,6 +47,7 @@ public class TestGameClassFactory {
         assertTrue(random instanceof Warrior || random instanceof Mage || random instanceof Rogue);
         assertEquals("Computer", random.getCharacterName());
     }
+
     @Test
     void createGameClassShouldStoreCreatedCharactersInTheCorrectLocation() {
         gameClassFactory.resetGameClasses();

@@ -1,16 +1,14 @@
 package server_client;
 
-import java.util.Locale;
-
 public enum Command {
     SAVE,
     HISTORY,
     OK,
     ERROR,
     UNKNOWN;
-    // Tolkar text från nätverket som protokollvärde, okänt värde eller null fångas upp
-    public static Command parse(String text){
-        if(text == null) {
+
+    public static Command parse(String text) {
+        if (text == null) {
             return UNKNOWN;
         }
         return switch (text.trim().toLowerCase()) {

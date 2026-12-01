@@ -17,6 +17,7 @@ public class Warrior extends GameClass {
         defending = true;
         return 0;
     }
+
     @Override
     public SpecialTypeName getSpecialType() {
         return SpecialTypeName.DEFEND;

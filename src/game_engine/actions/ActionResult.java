@@ -11,9 +11,8 @@ public class ActionResult {
     private final SpecialTypeName specialType;
 
 
-
     public ActionResult(String actorName, String targetName,
-                        int amount, ActionType actionType,  SpecialTypeName specialType) {
+                        int amount, ActionType actionType, SpecialTypeName specialType) {
         this.actorName = actorName;
         this.targetName = targetName;
         this.amount = amount;
@@ -21,10 +20,12 @@ public class ActionResult {
         this.specialType = specialType;
 
     }
-    public static ActionResult attack (String actor, String target, int damage) {
-        return new ActionResult(actor, target, damage, ActionType.ATTACK,null);
+
+    public static ActionResult attack(String actor, String target, int damage) {
+        return new ActionResult(actor, target, damage, ActionType.ATTACK, null);
     }
-    public static ActionResult special (String actor, String target, int damage, SpecialTypeName specialType) {
+
+    public static ActionResult special(String actor, String target, int damage, SpecialTypeName specialType) {
         return new ActionResult(actor, target, damage, ActionType.SPECIAL, specialType);
     }
 
@@ -42,7 +43,7 @@ public class ActionResult {
     }
 
     public ActionType getActionType() {
-        return  actionType;
+        return actionType;
     }
 
     public String getTargetName() {

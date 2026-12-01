@@ -1,12 +1,5 @@
 package game_engine;
 
-//Run a match between two inputted characters.
-//Check getAlive() if true continue.
-//Use BattleGraphics to print events
-//Use BattleInterface to get inputs from user and computer
-//Make sure special can't be used more than every three rounds
-//Determine winner
-
 import game_classes.ActionType;
 import game_classes.GameClass;
 import game_classes.GameClassType;
@@ -42,14 +35,13 @@ public class MatchEngine {
         if (player.isComputer()) {
             this.playerActions = new ComputerAction();
         } else {
-            this.playerActions = new PlayerAction(input, graphics);
+            this.playerActions = new PlayerAction(input);
         }
         if (opponent.isComputer()) {
             this.opponentActions = new ComputerAction();
         } else {
-            this.opponentActions = new PlayerAction(input, graphics);
+            this.opponentActions = new PlayerAction(input);
         }
-
     }
 
     public Winner match(Boolean debug) {
@@ -67,7 +59,7 @@ public class MatchEngine {
                 playerRoundsSinceSpecial++;
             }
             if (!matchOver()) {
-                if (!debug){
+                if (!debug) {
                     graphics.update(rounds, player, opponent, message1, message2);
                     input.waitForEnterKey();
                 }
@@ -75,13 +67,13 @@ public class MatchEngine {
                 if (opponent.isSpecialUsed()) {
                     opponentRoundsSinceSpecial++;
                 }
-                if (!debug){
+                if (!debug) {
                     graphics.update(rounds, player, opponent, message1, message2);
                     input.waitForEnterKey();
                 }
             }
-            if (matchOver()){
-                if (!debug){
+            if (matchOver()) {
+                if (!debug) {
                     graphics.update(rounds, player, opponent, message1, message2);
                 }
                 break;
@@ -122,7 +114,6 @@ public class MatchEngine {
         return roundsSinceSpecial;
     }
 
-    // performing an Action based on enum and generating printable results.
     public ActionResult performAction(GameClass actor, GameClass target, ActionType actionType, GameActions actions) {
         return switch (actionType) {
             case ATTACK -> {
@@ -136,12 +127,10 @@ public class MatchEngine {
         };
     }
 
-    // Return true if getAlive is false
     public boolean matchOver() {
         return !player.getAlive() || !opponent.getAlive();
     }
 
-    // Returns the correct winner
     public Winner getWinner() {
         if (!matchOver()) {
             throw new IllegalStateException("Match is not over yet.");

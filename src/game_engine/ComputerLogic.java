@@ -13,7 +13,7 @@ public class ComputerLogic {
     }
 
     public ActionType computerWarriorLogic(GameClass computer, GameClass opponent) {
-      if (!computer.isSpecialUsed()) {
+        if (!computer.isSpecialUsed()) {
             return ActionType.SPECIAL;
         } else {
             return ActionType.ATTACK;

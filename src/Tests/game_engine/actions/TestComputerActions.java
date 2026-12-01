@@ -25,8 +25,8 @@ public class TestComputerActions {
         opponent = new Warrior("Opponent");
     }
 
-    /// //////////////////////////////////////////////////////////
-    /// Computer Warrior Attack Action
+    // //////////////////////////////////////////////////////////
+    // Computer Warrior Attack Action
 
     @Test
     void computerWarriorShouldBeAbleToAttack() {
@@ -34,13 +34,6 @@ public class TestComputerActions {
         computerAction.useAttack(warrior, opponent);
         assertTrue(opponent.getHealth() < 60);
     }
-
-//    @Test
-//    void computerWarriorShouldReceiveCorrectDamageRangeValues() {
-//        int[] damageRange = warrior.getDamageRange();
-//        assertEquals(9, damageRange[0]);
-//        assertEquals(14, damageRange[1]);
-//    }
 
     @Test
     void computerWarriorDealtDamageWithinTheCorrectRange() {
@@ -61,9 +54,8 @@ public class TestComputerActions {
                 "\nLeast damage taken from warrior: " + (opponent.getMaxHealthPoints() - highestDamage) + '\n');
     }
 
-    /// //////////////////////////////////////////////////////////
-    /// Computer Mage Attack Action
-
+    // //////////////////////////////////////////////////////////
+    // Computer Mage Attack Action
 
     @Test
     void computerMageShouldBeAbleToAttack() {
@@ -71,12 +63,6 @@ public class TestComputerActions {
         computerAction.useAttack(mage, opponent);
         assertTrue(opponent.getHealth() < 60);
     }
-//    @Test
-//    void computerMageShouldReceiveCorrectDamageRangeValues() {
-//        int[] damageRange = mage.getDamageRange();
-//        assertEquals(16, damageRange[0]);
-//        assertEquals(18, damageRange[1]);
-//    }
 
     @Test
     void computerMageDealtDamageWithinTheCorrectRange() {
@@ -97,8 +83,8 @@ public class TestComputerActions {
                 "\nLeast damage taken from mage: " + (opponent.getMaxHealthPoints() - highestDamage) + '\n');
     }
 
-    /// //////////////////////////////////////////////////////////
-    /// Computer Rogue Attack Action
+    // //////////////////////////////////////////////////////////
+    // Computer Rogue Attack Action
 
     @Test
     void computerRogueShouldBeAbleToAttack() {
@@ -106,13 +92,6 @@ public class TestComputerActions {
         computerAction.useAttack(rogue, opponent);
         assertTrue(opponent.getHealth() < 60);
     }
-
-//    @Test
-//    void computerRogueShouldReceiveCorrectDamageRangeValues() {
-//        int[] damageRange = rogue.getDamageRange();
-//        assertEquals(6, damageRange[0]);
-//        assertEquals(18, damageRange[1]);
-//    }
 
     @Test
     void computerRogueDealtDamageWithinTheCorrectRange() {
@@ -133,35 +112,35 @@ public class TestComputerActions {
                 "\nLeast damage taken from rouge: " + (opponent.getMaxHealthPoints() - highestDamage) + '\n');
     }
 
-    /// //////////////////////////////////////////////////////////
-    /// Computer Warrior Special Ability
+    // //////////////////////////////////////////////////////////
+    // Computer Warrior Special Ability
 
     @Test
     void computerWarriorShouldBeAbleToReduceDamageFromNextIncomingAttack() {
         computerAction.useSpecial(warrior, opponent);
         warrior.takeDamage(30, false);
-        assertEquals(warrior.getMaxHealthPoints()-(30/Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - (30 / Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
     }
 
     @Test
     void computerWarriorShouldNotBeAbleToBlockPiercingAttacks() {
         computerAction.useSpecial(warrior, opponent);
         warrior.takeDamage(30, true);
-        assertEquals(warrior.getMaxHealthPoints()-30, warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - 30, warrior.getHealth());
     }
 
     @Test
     void computerWarriorShouldRetainDefendingAfterAPiercingAttack() {
         computerAction.useSpecial(warrior, opponent);
         warrior.takeDamage(40, true);
-        assertEquals(warrior.getMaxHealthPoints()-40, warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - 40, warrior.getHealth());
         warrior.setHealth(warrior.getMaxHealthPoints());
         warrior.takeDamage(40, false);
-        assertEquals(warrior.getMaxHealthPoints()-(40/Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
+        assertEquals(warrior.getMaxHealthPoints() - (40 / Config.DEFENDING_DAMAGE_REDUCTION.getNumber()), warrior.getHealth());
     }
 
-    /// //////////////////////////////////////////////////////////
-    /// Computer Mage Special Ability
+    // //////////////////////////////////////////////////////////
+    // Computer Mage Special Ability
 
     @Test
     void computerMageShouldBeAbleToHeal() {
@@ -177,8 +156,8 @@ public class TestComputerActions {
         assertEquals(mage.getMaxHealthPoints(), mage.getHealth());
     }
 
-    /// //////////////////////////////////////////////////////////
-    /// Computer Rogue Special Ability
+    // //////////////////////////////////////////////////////////
+    // Computer Rogue Special Ability
 
     @Test
     void computerRogueSpecialActionShouldDeal20Damage() {
