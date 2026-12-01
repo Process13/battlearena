@@ -16,6 +16,10 @@ public class BattleInterface {
         while (true) {
             System.out.println("Enter your name: ");
             String name = scanner.nextLine();
+            if (name.equalsIgnoreCase("empty")){
+                System.out.println("You clever bastard");
+                return name;
+            }
             if (!name.isEmpty()) {
                 return name;
             }
