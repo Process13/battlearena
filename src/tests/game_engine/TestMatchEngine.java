@@ -70,10 +70,10 @@ public class TestMatchEngine {
 
     @Test
     public void performAttackShouldUseCorrectAction() {
-        opponent.setHealth(100);
+        opponent.setHealth(70);
         result = matchEngine.performAction(player, opponent, ActionType.ATTACK, playerAction);
         assertEquals(ActionType.ATTACK, result.getActionType());
-        assertTrue(opponent.getHealth() < 100);
+        assertTrue(opponent.getHealth() < 70);
     }
 
     @Test
