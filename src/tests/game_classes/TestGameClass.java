@@ -1,4 +1,4 @@
-package Tests.game_classes;
+package tests.game_classes;
 
 import game_classes.GameClass;
 import game_classes.Mage;

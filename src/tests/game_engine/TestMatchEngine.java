@@ -1,4 +1,4 @@
-package Tests.game_engine;
+package tests.game_engine;
 
 import game_classes.*;
 import game_engine.GameClassFactory;
